@@ -1,0 +1,358 @@
+
+Part 1 - Initial setup 
+
+1. Configure the appropriate hostname on each router/switch. 
+2. Configure the enable secret ccnalab on each router/switch. Use type 9 hashing if available; otherwise, use type 5. 
+3. Configure the user account cisco with secret ccna on each router/switch. Use type 9 hashing if available; otherwise, use type 5. 
+4. Configure the console line to require login with a local user account. Set a 30-minute inactivity timeout. Enable synchronous logging. 
+
+
+R1 configuration------------------------
+
+en
+conf t
+hostname R1
+do write 
+
+#set the secret ccnalab-----------------
+enable ?
+enable secret ccnalab
+do sh run | include secret
+
+
+username cisco ?
+username cisco secret ccna
+do sh run | i secret 
+
+
+line con 0
+login local
+?
+exec-timeout 30
+logging synchronous 
+wr 
+exit
+
+
+
+
+
+CSW1 configuration-------------------------
+en
+conf t
+host CSW1
+do write 
+
+
+enable ?
+enable algorithm-type ?
+enable algorithm-type scrypt secret ccnalab
+do sh run | i secret
+
+
+username cisco ?
+username cisco algorithm-type ?
+username cisco algorithm-type scrypt secret ccna
+do sh run | i secret 
+
+
+CSW2 configuration-------------------------
+en
+conf t
+host CSW2
+do write 
+
+
+
+DSW-A1------------------------------------- 
+en 
+conf t
+host DSW-A1
+do write
+ 
+
+enable algorithm-type scrypt secret ccnalab 
+
+username cisco algorithm-type scrypt secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30  
+
+do w 
+
+exit  
+
+
+
+
+DSW-A2------------------------------------- 
+
+en 
+conf t
+host DSW-A2
+do write
+ 
+
+enable algorithm-type scrypt secret ccnalab 
+
+username cisco algorithm-type scrypt secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30  
+
+do w 
+
+exit  
+
+
+
+
+DSW-B1------------------------------------- 
+
+en 
+conf t
+host DSW-B1
+do write
+ 
+enable algorithm-type scrypt secret ccnalab 
+
+username cisco algorithm-type scrypt secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30  
+
+do w 
+
+exit  
+
+
+
+
+DSW-B2------------------------------------- 
+
+en 
+conf t
+host DSW-B2
+do write
+ 
+
+enable algorithm-type scrypt secret ccnalab 
+
+username cisco algorithm-type scrypt secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30  
+
+do w 
+
+exit  
+
+
+
+
+
+ASW-A1------------------------------------------ 
+en 
+conf t
+host ASW-A1
+do write
+ 
+
+enable secret ccnalab 
+
+username cisco secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30 
+
+do w 
+
+exit
+
+
+ASW-A2------------------------------------------ 
+en 
+conf t
+host ASW-A2
+do write
+ 
+
+enable secret ccnalab 
+
+username cisco secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30 
+
+do w 
+
+exit
+
+
+ 
+
+ASW-A3------------------------------------------ 
+en 
+conf t
+host ASW-A3
+do write
+ 
+
+enable secret ccnalab 
+
+username cisco secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30 
+
+do w 
+
+exit
+
+
+ 
+
+ASW-B1------------------------------------------ 
+en 
+conf t
+host ASW-B1
+do write
+ 
+
+enable secret ccnalab 
+
+username cisco secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30 
+
+do w 
+
+exit
+
+
+ 
+
+ASW-B2------------------------------------------ 
+en 
+conf t
+host ASW-B2
+do write
+ 
+
+enable secret ccnalab 
+
+username cisco secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30 
+
+do w 
+
+exit
+
+
+ 
+
+ASW-B3------------------------------------------ 
+
+en 
+conf t
+host ASW-B3
+do write
+ 
+
+enable secret ccnalab 
+
+username cisco secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30 
+
+do w 
+
+exit
+
+
+
+
+
+
+
+
+
+
+Notes---------------------------------------------------
+
+
+
+
+Make text file for commands : 
+
+ 
+
+R1 & other switches------------------- 
+
+enable secret ccnalab 
+
+username cisco secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30 
+
+do w 
+
+exit  
+
+ 
+
+core, Distribution switches------------ 
+
+enable algorithm-type scrypt secret ccnalab 
+
+username cisco algorithm-type scrypt secret ccna 
+
+line con 0 
+
+ login local 
+
+ exec-timeout 30  
+
+do w 
+
+exit  
+
+
